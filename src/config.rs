@@ -1,19 +1,27 @@
-pub struct OscuConfig;
+use dotenvy::dotenv;
+use std::env;
+
+#[derive(Clone)]
+pub struct OscuConfig {
+    pub base_url: String,
+    pub pin: String,
+    pub branch_code: String,
+    pub device_serial: String,
+}
 
 impl OscuConfig {
-    pub fn base_url() -> &'static str {
-        "https://etims-api-sbx.kra.go.ke/etims-api"
-    }
+    pub fn from_env() -> Self {
+        dotenv().ok();
 
-    pub fn pin() -> &'static str {
-        "A123456789B"
-    }
-
-    pub fn branch_code() -> &'static str {
-        "001"
-    }
-
-    pub fn device_serial() -> &'static str {
-        "DEVICE-SBX-001"
+        Self {
+            base_url: env::var("OSCU_BASE_URL")
+                .expect("OSCU_BASE_URL not set"),
+            pin: env::var("OSCU_PIN")
+                .expect("OSCU_PIN not set"),
+            branch_code: env::var("OSCU_BRANCH_CODE")
+                .expect("OSCU_BRANCH_CODE not set"),
+            device_serial: env::var("OSCU_DEVICE_SERIAL")
+                .expect("OSCU_DEVICE_SERIAL not set"),
+        }
     }
 }
